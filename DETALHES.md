@@ -1,6 +1,6 @@
 # Preto OLED: detalhes técnicos
 
-Para quem quer conferir as medidas, mudar as cores ou publicar o plugin em um catálogo próprio. Para instalar e usar, veja o [README](README.md).
+Para quem quer conferir as medidas, mudar as cores ou testar o plugin antes de publicar. Para instalar e usar, veja o [README](README.md).
 
 ## As cores de cada tema
 
@@ -57,10 +57,15 @@ Mude sempre o `build.py`, nunca o JSON: o primeiro teste falha se os dois diverg
 
 O ícone (`icon.png`, 256 px) é um pixel de tela: três subpixels acesos sobre preto.
 
-## Publicar em um catálogo próprio
+## Testar em um Securo local
 
-Inclua esta pasta ao montar o índice. No deploy privado:
+O [índice de plugins do Securo](https://github.com/securo-finance/plugins) traz um `build_index.py` que monta um catálogo a partir de uma pasta:
 
 ```sh
-python deploy/build_index.py deploy/plugin-index/site ../securo-oled …
+python3 build_index.py local caminho/para/esta/pasta --out site
+python3 -m http.server 8787 --bind 127.0.0.1 --directory site
 ```
+
+Depois, inicie o Securo com `PLUGINS_ENABLED=true` e `PLUGINS_INDEX_URL=http://127.0.0.1:8787/v1/index.json`.
+
+O catálogo público lista a versão da última release deste repositório, não o que está em `main`.

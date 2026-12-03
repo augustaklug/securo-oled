@@ -85,7 +85,7 @@ def manifest() -> dict:
         for key, pt, en, hue in THEMES
     ]
     return {
-        "id": "augustaklug/oled",
+        "id": "augustaklug/securo-oled",
         "name": {"en": "OLED black", "pt-BR": "Preto OLED"},
         "description": {
             "en": "True-black dark themes for OLED and AMOLED screens: page, cards and menu at #000000, in six accent colors.",
